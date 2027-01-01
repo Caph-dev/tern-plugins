@@ -2,11 +2,10 @@
 
 三个自用的 [Tern](https://github.com/stencil-hq/tern) 插件。每个插件都有独立仓库，可以单独安装；这个仓库用 Git submodule 固定各插件的版本。
 
-| 插件 | 显示位置 | 用途 |
-| --- | --- | --- |
-| [Codex Meter](https://github.com/Caph-dev/tern-codex-meter) | 状态栏 | 查看 Codex 周额度、Token、缓存命中率和 Reset Bank |
-| [Grok Build Meter](https://github.com/Caph-dev/tern-grok-build-meter) | 状态栏 | 查看 Grok Build 周额度、OMP 本机用量和估算费用 |
-| [Flow Sync](https://github.com/Caph-dev/tern-flow-sync) | 侧边栏 | 标出任务已完成、尚未查看的标签页 |
+| [Codex Meter](https://github.com/Caph-dev/tern-codex-meter) | [Grok Build Meter](https://github.com/Caph-dev/tern-grok-build-meter) | [Flow Sync](https://github.com/Caph-dev/tern-flow-sync) |
+| :--- | :--- | :--- |
+| 状态栏 · 周额度、Token、缓存命中率和 Reset Bank | 状态栏 · 周额度、OMP 本机用量和估算费用 | 侧边栏 · 高亮已完成、尚未查看的标签页 |
+| <img src="https://github.com/Caph-dev/tern-codex-meter/blob/main/screenshot.png?raw=true" alt="Codex 用量卡片与 Reset Bank" width="280"> | <img src="https://github.com/Caph-dev/tern-grok-build-meter/blob/main/screenshot.png?raw=true" alt="Grok Build 用量卡片与七天趋势" width="280"> | <img src="https://github.com/Caph-dev/tern-flow-sync/blob/main/screenshot.png?raw=true" alt="Flow Sync 在侧边栏高亮已完成的构建" width="212"> |
 
 ## 单独安装
 
