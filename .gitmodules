@@ -1,0 +1,9 @@
+[submodule "codex-meter"]
+	path = codex-meter
+	url = ../tern-codex-meter.git
+[submodule "grok-build-meter"]
+	path = grok-build-meter
+	url = ../tern-grok-build-meter.git
+[submodule "flow-sync"]
+	path = flow-sync
+	url = ../tern-flow-sync.git
