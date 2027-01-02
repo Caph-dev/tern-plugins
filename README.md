@@ -2,9 +2,9 @@
 
 五个自用的 [Tern](https://github.com/stencil-hq/tern) 插件。每个插件都有独立仓库，可以单独安装；这个仓库用 Git submodule 固定各插件的版本。
 
-| [Codex Meter](https://github.com/Caph-dev/tern-codex-meter) | [Grok Build Meter](https://github.com/Caph-dev/tern-grok-build-meter) | [Antigravity Meter](https://github.com/Caph-dev/tern-antigravity-meter) |
+| [Codex Meter](https://github.com/Caph-dev/tern-codex-meter) | [Grok Meter](https://github.com/Caph-dev/tern-grok-build-meter) | [Antigravity Meter](https://github.com/Caph-dev/tern-antigravity-meter) |
 | :--- | :--- | :--- |
-| 周额度、Token、缓存命中率和 Reset Bank | 周额度、OMP 本机用量和估算费用 | Gemini 5 小时额度、分组重置时间和近 7 天 Token |
+| 周额度、Token、缓存命中率和 Reset Bank | Grok 订阅等级、额度、产品消耗和 OMP 本机用量 | Gemini 5 小时额度、分组重置时间和近 7 天 Token |
 | <img src="https://github.com/Caph-dev/tern-codex-meter/blob/main/screenshot.png?raw=true" alt="Codex 用量卡片与 Reset Bank" width="280"> | <img src="https://github.com/Caph-dev/tern-grok-build-meter/blob/main/screenshot.png?raw=true" alt="Grok Build 用量卡片与七天趋势" width="280"> | <img src="https://github.com/Caph-dev/tern-antigravity-meter/blob/main/screenshot.png?raw=true" alt="Antigravity 分组额度与本机用量" width="280"> |
 
 | [Tern Plugin Updater](https://github.com/Caph-dev/tern-plugin-updater) | [Flow Sync](https://github.com/Caph-dev/tern-flow-sync) |
@@ -26,7 +26,7 @@ tern plugin install https://github.com/Caph-dev/tern-plugin-updater.git
 
 三个 Meter 都需要 Python 3.9+（Windows 使用 `python.exe`，其他平台使用 `python3`）。安装后，在 Tern 的状态栏编辑器中添加对应组件，点击查看详情。
 
-- **Codex** 和 **Grok Build**：在 [Oh My Pi (OMP)](https://github.com/can1357/oh-my-pi) 登录对应订阅。
+- **Codex** 和 **Grok**：在 [Oh My Pi (OMP)](https://github.com/can1357/oh-my-pi) 登录对应订阅。Grok 优先读取 `xai-oauth`，兼容 `cursor`。Grok Meter 可使用 OMP 登录授权向 Grok 查询订阅等级，详见[订阅查询与隐私](https://github.com/Caph-dev/tern-grok-build-meter#订阅查询与隐私)。
 - **Antigravity**：在 [Antigravity CLI](https://antigravity.google/docs/cli/commands/usage/) 登录 Google 账号，确认 `agy usage --json` 能返回额度，无需 OMP。
 - **Flow Sync**：安装后直接作用于侧边栏，无需 Python 或登录。
 - **Tern Plugin Updater**：需要 Python 3.11+，支持 Windows 和 Unix 文件锁。在状态栏编辑器中添加「插件更新」。没有更新时图标隐藏，可在命令面板搜索「管理插件更新」。

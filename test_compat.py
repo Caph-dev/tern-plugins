@@ -43,3 +43,25 @@ with tempfile.TemporaryDirectory() as tmp:
         exe.touch()
         assert Path(runpy.run_path(str(repo / 'meter.py'))[name]) == exe
         exe.unlink()
+
+    grok = runpy.run_path(str(root / 'grok-build-meter/meter.py'))
+    position = grok['account_position']
+    user = {'email': 'me@example.org', 'credentialId': 37}
+    assert position('1. other@example.org\n2. ME@example.org', user) == '2'
+    assert position('1. me@example.org\n2. me@example.org', user) is None
+    assert position('1. other@example.org', user) is None
+    assert position('3. account-42', {'accountId': 'account-42'}) == '3'
+
+    # No OMP executable: an unavailable plan must not hide or change the quota.
+    os.environ['PATH'] = str(data)
+    now = 1800000000000
+    window = dict(id='1w', durationMs=604800000, resetsAt=now + 3600000)
+    pool = dict(id='xai-oauth:credits:1w', window=window, amount={'usedFraction': 0.3})
+    bot = dict(id='xai-oauth:product:grokbot:1w', window=window, amount={'usedFraction': 0.1})
+    report = dict(provider='xai-oauth', limits=[bot, pool], fetchedAt=now, metadata=user)
+    payload = {'reports': [report]}
+    result = grok['snapshot'](payload, now, 'xai-oauth')
+    assert result['plan'] == '' and result['summary'] == '30%  1h0m'
+    assert result['products'] == [{'name': 'Grok Bot', 'percent': '10%'}]
+    user['planType'] = 'SuperGrok Plus'
+    assert grok['snapshot'](payload, now, 'xai-oauth')['plan'] == 'SuperGrok Plus'
