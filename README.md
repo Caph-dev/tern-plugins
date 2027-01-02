@@ -31,7 +31,7 @@ tern plugin install https://github.com/Caph-dev/tern-plugin-updater.git
 - **Flow Sync**：安装后直接作用于侧边栏，无需 Python 或登录。
 - **Tern Plugin Updater**：需要 Python 3.11+ 和 Unix 文件锁。在状态栏编辑器中添加「插件更新」。没有更新时图标隐藏，可在命令面板搜索「管理插件更新」。
 
-用 `tern plugin list` 查看加载状态。更新器每 6 小时检查前三个 Meter 和 Flow Sync 的独立仓库，默认手动确认。若要更新管理器自身，或直接替换已安装的插件副本，在对应的安装命令末尾加 `--force`。
+用 `tern plugin list` 查看加载状态。更新器每 6 小时检查三个 Meter、Flow Sync 和自身的独立仓库，默认手动确认。从 1.2.0 起可以在卡片中更新管理器自身；此操作始终需要确认，批量更新时最后执行。旧版用户需在更新器的安装命令末尾加 `--force` 手动升级一次。
 
 ## 获取整套固定版本
 
