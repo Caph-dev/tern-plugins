@@ -54,6 +54,16 @@ git submodule update --init --recursive
 
 同步源码不会自动更新 Tern 已安装的副本。重新执行对应的本地安装命令并加 `--force` 即可。若要严格跟随总仓库固定的版本，请不要开启自动安装或从更新器升级到各仓库的最新版本。
 
+## 兼容性检查
+
+GitHub Actions 在推送和 Pull Request 时只运行 Windows 检查。macOS 不再排队使用 GitHub 托管机器。推送前，请在 Mac 上用 Python 3.11+ 从总仓库根目录运行：
+
+```sh
+python3 -I -B -X utf8 test_compat.py
+```
+
+请先确认所有子模块已初始化，且插件改动已提交到各自的仓库。测试会比较每个子模块的本地文件和它的 `HEAD`。本机检查不会向 GitHub 上报状态。
+
 ## 数据说明
 
 额度来自对应账号的报告，Token 默认来自本机会话，两者覆盖范围不同。Codex Meter 可通过自建 [Tern Meter Sync](https://github.com/Caph-dev/tern-meter-sync) 汇总多台设备的本周期用量，默认关闭，详见[配对说明](https://github.com/Caph-dev/tern-codex-meter#跨设备同步可选)。Antigravity Meter 会合并 CLI 和桌面端记录。卡片会显示完整账号邮箱，分享截图前请注意遮挡。各插件的数据口径、依赖和排查步骤见上面的独立仓库。
