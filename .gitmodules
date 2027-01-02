@@ -7,3 +7,6 @@
 [submodule "flow-sync"]
 	path = flow-sync
 	url = ../tern-flow-sync.git
+[submodule "antigravity-meter"]
+	path = antigravity-meter
+	url = ../tern-antigravity-meter.git
