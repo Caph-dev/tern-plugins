@@ -4,7 +4,7 @@
 
 | [Codex Meter](https://github.com/Caph-dev/tern-codex-meter) | [Grok Meter](https://github.com/Caph-dev/tern-grok-build-meter) | [Antigravity Meter](https://github.com/Caph-dev/tern-antigravity-meter) |
 | :--- | :--- | :--- |
-| 周额度、Token、缓存命中率和 Reset Bank | Grok 订阅等级、额度、产品消耗和 OMP 本机用量 | Gemini 5 小时额度、分组重置时间和近 7 天 Token |
+| 周额度、Token、费用估算、可选跨设备同步和 Reset Bank | Grok 订阅等级、额度、产品消耗和 OMP 本机用量 | Gemini 5 小时额度、分组重置时间和近 7 天 Token |
 | <img src="https://github.com/Caph-dev/tern-codex-meter/blob/main/screenshot.png?raw=true" alt="Codex 用量卡片与 Reset Bank" width="280"> | <img src="https://github.com/Caph-dev/tern-grok-build-meter/blob/main/screenshot.png?raw=true" alt="Grok Build 用量卡片与七天趋势" width="280"> | <img src="https://github.com/Caph-dev/tern-antigravity-meter/blob/main/screenshot.png?raw=true" alt="Antigravity 分组额度与本机用量" width="280"> |
 
 | [Tern Plugin Updater](https://github.com/Caph-dev/tern-plugin-updater) | [Flow Sync](https://github.com/Caph-dev/tern-flow-sync) |
@@ -56,4 +56,4 @@ git submodule update --init --recursive
 
 ## 数据说明
 
-额度来自对应账号的报告，Token 来自本机会话，两者覆盖范围不同。Antigravity Meter 会合并 CLI 和桌面端记录。卡片会显示完整账号邮箱，分享截图前请注意遮挡。各插件的数据口径、依赖和排查步骤见上面的独立仓库。
+额度来自对应账号的报告，Token 默认来自本机会话，两者覆盖范围不同。Codex Meter 可通过自建 [Tern Meter Sync](https://github.com/Caph-dev/tern-meter-sync) 汇总多台设备的本周期用量，默认关闭，详见[配对说明](https://github.com/Caph-dev/tern-codex-meter#跨设备同步可选)。Antigravity Meter 会合并 CLI 和桌面端记录。卡片会显示完整账号邮箱，分享截图前请注意遮挡。各插件的数据口径、依赖和排查步骤见上面的独立仓库。
