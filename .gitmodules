@@ -10,3 +10,6 @@
 [submodule "antigravity-meter"]
 	path = antigravity-meter
 	url = ../tern-antigravity-meter.git
+[submodule "tern-plugin-updater"]
+	path = tern-plugin-updater
+	url = ../tern-plugin-updater.git
